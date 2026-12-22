@@ -335,6 +335,7 @@ pinned by three states no function of the match alone can produce.
 - **HKDF specification.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The KDF reference for deriving protocol keys.
 - **AES specification.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The block-cipher standard for identifier generation.
 - **SHA-256 specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 component.
+- **HMAC keyed-hash component.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). Defines the keyed-hash construction used by the hand-written HKDF and the DP-3T pseudorandom-function step. This lab instantiates HMAC with SHA-256; the 1997 document’s historical MD5 examples are not the lab’s hash choice.
 
 <!-- END GENERATED FURTHER READING -->
 
