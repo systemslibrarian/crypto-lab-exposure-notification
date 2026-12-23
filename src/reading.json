@@ -43,7 +43,7 @@
     "citation": "Lars Baumgärtner, Alexandra Dmitrienko, Bernd Freisleben, et al. Mind the GAP: Security & Privacy Risks of Contact Tracing Apps. IEEE TrustCom 2020, pp. 458–467, 2020.",
     "doi": "10.1109/TrustCom50675.2020.00069",
     "checkedUtc": "2026-12-23",
-    "note": "Tests the Google/Apple design in real-world settings, with Bluetooth sniffers built from phones and Raspberry Pis, and finds both limits this lab reproduces: relay-based wormhole attacks that create fake contacts (exhibit 4) and profiling, possibly de-anonymising, of people who reported (exhibit 5)."
+    "note": "Tests the Google/Apple design in real-world settings, with tools such as Bluetooth sniffers that run on phones or Raspberry Pis, and finds both limits this lab reproduces: relay-based wormhole attacks that create fake contacts (exhibit 4) and profiling, possibly de-anonymising, of people who reported (exhibit 5)."
   },
   {
     "label": "Time-travel attack on Google/Apple alerts",
