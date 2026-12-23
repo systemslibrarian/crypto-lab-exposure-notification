@@ -205,23 +205,6 @@ npm run test:a11y    # the axe WCAG 2.1 A/AA gate, against the built site
 npm run test:claims  # 38 claims tests, including the negative claim
 ```
 
-## Related Demos
-
-- **[Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/)** —
-  the Hancke–Kuhn rapid-bit protocol, which is the mitigation Vaudenay names for exhibit 4's
-  relay. That lab measures *when* a response arrives in order to bound distance; this one shows
-  what happens to a protocol that never measures it at all.
-- **[KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)** — HKDF, PBKDF2,
-  scrypt and Argon2id compared. It is about choosing and tuning a derivation function; this lab
-  uses HKDF for one narrow job, deriving two unrelated keys from one, and never tunes it.
-- **[PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/)** — DH private set
-  intersection. Both labs let two parties learn an overlap without revealing their sets, but PSI
-  is interactive and reveals only the intersection, where exposure notification publishes one
-  side's set outright and gets the relay and linkage limits as a consequence.
-
-No lab in this suite covers Bluetooth pairing, so there is no sibling for the radio layer this
-one explicitly leaves out.
-
 ## Build & Verify
 
 **Tests: 146 unit (Vitest) + 40 browser (Playwright) = 186.** All run in CI, and every one of
@@ -332,11 +315,28 @@ pinned by three states no function of the match alone can produce.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **DP-3T white paper.** Carmela Troncoso, Mathias Payer, Jean-Pierre Hubaux, et al. Decentralized Privacy-Preserving Proximity Tracing. DP-3T white paper, arXiv:2005.12273, 2020. [doi:10.48550/arXiv.2005.12273](https://doi.org/10.48550/arXiv.2005.12273). The design document behind this lab’s two DP-3T designs, and the white paper the page quotes: phones broadcast changing pseudo-random identifiers, keep what they hear, and upload only after a positive test. It also states the limit exhibit 5 reproduces: whoever deploys Bluetooth receivers can track users who reported, within the area those receivers cover.
 - **HKDF specification.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The KDF reference for deriving protocol keys.
 - **AES specification.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The block-cipher standard for identifier generation.
 - **SHA-256 specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 component.
 - **HMAC keyed-hash component.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). Defines the keyed-hash construction used by the hand-written HKDF and the DP-3T pseudorandom-function step. This lab instantiates HMAC with SHA-256; the 1997 document’s historical MD5 examples are not the lab’s hash choice.
+- **Relay and profiling attacks on Google/Apple.** Lars Baumgärtner, Alexandra Dmitrienko, Bernd Freisleben, et al. Mind the GAP: Security & Privacy Risks of Contact Tracing Apps. IEEE TrustCom 2020, pp. 458–467, 2020. [doi:10.1109/TrustCom50675.2020.00069](https://doi.org/10.1109/TrustCom50675.2020.00069). Tests the Google/Apple design in real-world settings, with Bluetooth sniffers built from phones and Raspberry Pis, and finds both limits this lab reproduces: relay-based wormhole attacks that create fake contacts (exhibit 4) and profiling, possibly de-anonymising, of people who reported (exhibit 5).
+- **Time-travel attack on Google/Apple alerts.** Vincenzo Iovino, Serge Vaudenay, Martin Vuagnoux. On the Effectiveness of Time Travel to Inject COVID-19 Alerts. Topics in Cryptology – CT-RSA 2021, pp. 422–443, 2021. [doi:10.1007/978-3-030-75539-3_18](https://doi.org/10.1007/978-3-030-75539-3_18). Studies attacks on the Google/Apple system that inject a false alert on someone else’s phone, and how well time travel serves them. Exhibit 4 refuses a delayed replay only through the time rule, and that rule is a clock check.
+- **Delayed authentication against replay and relay.** Krzysztof Pietrzak. Delayed Authentication: Preventing Replay and Relay Attacks in Private Contact Tracing. Progress in Cryptology – INDOCRYPT 2020, pp. 3–15, 2020. [doi:10.1007/978-3-030-65277-7_1](https://doi.org/10.1007/978-3-030-65277-7_1). Proposes delayed authentication as a way to prevent replay and relay attacks in private contact tracing: the attacks of exhibit 4, against which the designs built here have only their time rule.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/)
+- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
+- [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
