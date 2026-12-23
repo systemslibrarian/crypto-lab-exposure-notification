@@ -79,7 +79,7 @@ body {
 #app {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
 }
 
 #app p {
@@ -259,7 +259,7 @@ h4 { font-size: 0.92rem; margin: 1.1rem 0 0.4rem; color: var(--text-dim); }
 
 #app input[aria-invalid="true"] { border-color: var(--alarm); }
 
-#app button {
+#app button:where(:not(.exhibit-strip-item)) {
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
@@ -272,7 +272,7 @@ h4 { font-size: 0.92rem; margin: 1.1rem 0 0.4rem; color: var(--text-dim); }
   min-height: 2.2rem;
   cursor: pointer;
 }
-#app button:hover { border-color: var(--accent); color: var(--accent); }
+#app button:where(:not(.exhibit-strip-item)):hover { border-color: var(--accent); color: var(--accent); }
 
 #app button.primary {
   background: var(--accent);
@@ -289,37 +289,72 @@ h4 { font-size: 0.92rem; margin: 1.1rem 0 0.4rem; color: var(--text-dim); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0; }
 
-/* ── Tabs ───────────────────────────────────────────────────────────────── */
+/* ── Exhibit strip (the shared layout) ──────────────────────────────────── */
+
+/*
+ * The tabs keep their ARIA tab pattern; the strip is only their look. The
+ * cell lines are real borders rather than the shared inset box-shadow, because
+ * this lab's non-text contrast gate (e2e/nontext.ts) judges a tab by its fill
+ * and its painted border sides. --border-control clears 3:1 against the page
+ * (4.02:1), a cell (3.72:1) and a hovered cell (3.26:1); the cell fill alone
+ * would not.
+ */
+.exhibit-strip { --strip-line: var(--border-control); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--bg-raise);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-raise)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .tabs-wrap { margin: 1.5rem 0 1.25rem; }
-.tablist {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.6rem;
-}
-#app .tab-btn {
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-  background: transparent;
-  border: 1px solid var(--border-control);
-  border-radius: 8px;
-  padding: 0.45rem 0.8rem;
-  min-height: 2.2rem;
-  cursor: pointer;
-  text-align: left;
-}
-#app .tab-btn:hover { color: var(--accent); border-color: var(--accent); }
-#app .tab-btn[aria-selected="true"] {
-  color: var(--ink-on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.tab-num { font-family: var(--mono); opacity: 0.85; margin-right: 0.35rem; }
+/* A tab click scrolls its panel's top to just under the sticky top bar. */
+.tabs-wrap > [role="tabpanel"] { scroll-margin-top: 5rem; }
 
 /* ── Hex and byte rendering ─────────────────────────────────────────────── */
 
@@ -529,18 +564,6 @@ details > *:not(summary) { font-size: 0.92rem; }
 }
 .id-chip-mark { border-color: var(--accent-dim); color: var(--accent); }
 
-/* ── Footer ─────────────────────────────────────────────────────────────── */
-
-.scripture-footer {
-  margin-top: 2.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 0.88rem;
-  text-align: center;
-}
-.scripture-footer p { margin: 0; color: var(--text-dim); }
-
 /* ── Motion ─────────────────────────────────────────────────────────────── */
 
 /*
@@ -581,19 +604,37 @@ details > *:not(summary) { font-size: 0.92rem; }
   border: 0;
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the verse ─────── */
+
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg-raise);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

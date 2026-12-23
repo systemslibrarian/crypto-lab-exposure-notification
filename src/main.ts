@@ -157,7 +157,7 @@ function build(root: HTMLElement): void {
 
   const wrap = el('div', { class: 'tabs-wrap' })
   const nav = el('nav', { 'aria-label': 'Exhibits' })
-  const tablist = el('div', { class: 'tablist', role: 'tablist', 'aria-label': 'Exhibits' })
+  const tablist = el('div', { class: 'exhibit-strip', role: 'tablist', 'aria-label': 'Exhibits' })
   nav.append(tablist)
   wrap.append(nav)
 
@@ -197,15 +197,22 @@ function build(root: HTMLElement): void {
   EXHIBITS.forEach((exhibit, i) => {
     const btn = el('button', {
       type: 'button',
-      class: 'tab-btn',
+      class: 'tab-btn exhibit-strip-item',
       id: `tab-${exhibit.id}`,
       role: 'tab',
       'aria-selected': 'false',
       'aria-controls': `panel-${exhibit.id}`,
       tabindex: '-1',
     }) as HTMLButtonElement
-    btn.append(el('span', { class: 'tab-num', 'aria-hidden': 'true', text: String(i + 1) }), exhibit.tab)
-    btn.addEventListener('click', () => void activate(i))
+    btn.append(
+      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+      exhibit.tab,
+    )
+    btn.addEventListener('click', () => {
+      void activate(i)
+      // Bring the panel's top up to just under the sticky top bar (its scroll-margin-top).
+      panels[i]?.scrollIntoView({ block: 'start' })
+    })
     btn.addEventListener('keydown', (ev) => {
       const key = (ev as KeyboardEvent).key
       const delta = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : key === 'Home' ? -i : key === 'End' ? EXHIBITS.length - 1 - i : 0
