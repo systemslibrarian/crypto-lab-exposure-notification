@@ -289,7 +289,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
   await expect(page.locator('h1')).toHaveCount(1);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is

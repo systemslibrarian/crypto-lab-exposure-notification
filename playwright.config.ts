@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
  *
  *   - a11y.spec.ts   — the axe WCAG gate, Chromium only (a deterministic gate).
  *   - claims.spec.ts — what the page SAYS, which does not vary by browser.
+ *   - challenge.spec.ts — the Challenge, with real Python in the page.
  *
  * Port 4306 is this lab's, unique across the fleet in both the committed
  * configs and tools/playwright-ports.json, and never the Vite default 4173:
@@ -30,6 +31,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], colorScheme: 'dark' },
     },
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
   ],
   webServer: {
     // Build before serving. `vite preview` serves whatever is already in dist/,

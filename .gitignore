@@ -11,3 +11,4 @@ public/deployment.json
 # silently into a second, wrong account of it - the same reason chat.md is
 # ignored. Keep it on disk, out of the repo (master template, section 4.1).
 _MASTER-TEMPLATE.md
+__pycache__/

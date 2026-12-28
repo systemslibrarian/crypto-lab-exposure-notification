@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:05:44.401Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "625ef88e7892364ce559503d4138456772d70f80c81c39ae095db4c587455463",
+  "baselineArtifactSha256": "13e8ffce9ff88864241ab19f405b841b880f9a29883b7a14675ecc071c2ae8ef",
+  "restoredArtifactSha256": "13e8ffce9ff88864241ab19f405b841b880f9a29883b7a14675ecc071c2ae8ef",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "8e9eed04596300216e35e04c5ab0bf11099fdeb20fb5bc251e097512b3dabb81",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "15a1c3bf5eb137b43ab1b358f0f3f3b49eb92ca68929acba9deffa2d86755752",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "every relay is live",
+      "file": "src/challenge/which-matches-are-false.ts",
+      "artifactSha256": "5a47fa4fa986b12a8c0c02817431a1c5b0cd8c3641a34e14b788309082a18662",
+      "failedTest": "reproduces every case that was worked out by hand, with fresh keys"
+    },
+    {
+      "name": "every report covers both days",
+      "file": "src/challenge/which-matches-are-false.ts",
+      "artifactSha256": "9524ec0bff3d8aed258c33dc45abe90a6745cc7596648565ec2899857ed32041",
+      "failedTest": "reproduces every case that was worked out by hand, with fresh keys"
+    },
+    {
+      "name": "every match counts as false",
+      "file": "src/challenge/which-matches-are-false.ts",
+      "artifactSha256": "8782ad43eb588fe266e8e43dcb174d93585bbde04f7f83828ac5e3e1fbdadca2",
+      "failedTest": "reproduces every case that was worked out by hand, with fresh keys"
+    }
+  ],
+  "allKilled": true
+}

@@ -1,8 +1,8 @@
 /**
- * Page shell: the plain-language opening, the six exhibits as tabs, and the
- * honest-scoping card at the bottom.
+ * Page shell: the plain-language opening, the six exhibits and the Challenge as
+ * tabs, and the honest-scoping card at the bottom.
  *
- * Panels render LAZILY — a tab that has never been activated is hidden and
+ * The exhibits' panels render LAZILY — a tab that has never been activated is hidden and
  * empty — so the a11y gate has to drive the real controls to reach each one,
  * and a renderer that throws leaves a visibly empty panel rather than a
  * half-painted one.
@@ -17,6 +17,8 @@ interface Exhibit {
   tab: string
   title: string
   load: () => Promise<{ render: (host: HTMLElement) => Promise<void> }>
+  /** The panel's id, where it is not `panel-` and the id above. */
+  panel?: string
 }
 
 const EXHIBITS: Exhibit[] = [
@@ -55,6 +57,14 @@ const EXHIBITS: Exhibit[] = [
     tab: 'Malleable metadata',
     title: 'The metadata is encrypted, not protected',
     load: () => import('./ui/exhibit6-metadata'),
+  },
+  {
+    id: 'challenge',
+    tab: 'Challenge',
+    title: 'Challenge',
+    // Not lazy: `build` fills this panel, because its callout stands under the hero on arrival.
+    load: () => Promise.resolve({ render: () => Promise.resolve() }),
+    panel: 'challenge',
   },
 ]
 
@@ -151,6 +161,8 @@ function scoping(): HTMLElement {
   ])
 }
 
+const panelId = (exhibit: Exhibit): string => exhibit.panel ?? `panel-${exhibit.id}`
+
 function build(root: HTMLElement): void {
   root.replaceChildren()
   root.append(intro())
@@ -201,7 +213,7 @@ function build(root: HTMLElement): void {
       id: `tab-${exhibit.id}`,
       role: 'tab',
       'aria-selected': 'false',
-      'aria-controls': `panel-${exhibit.id}`,
+      'aria-controls': panelId(exhibit),
       tabindex: '-1',
     }) as HTMLButtonElement
     btn.append(
@@ -226,8 +238,8 @@ function build(root: HTMLElement): void {
     tablist.append(btn)
 
     const panel = el('section', {
-      class: 'card',
-      id: `panel-${exhibit.id}`,
+      class: exhibit.panel ? '' : 'card',
+      id: panelId(exhibit),
       role: 'tabpanel',
       'aria-labelledby': `tab-${exhibit.id}`,
       tabindex: '0',
@@ -240,6 +252,11 @@ function build(root: HTMLElement): void {
   root.append(wrap)
   root.append(scoping())
   void activate(0)
+
+  // The Challenge loads right after the page. It opens its own tab for the callout and for #challenge.
+  const place = EXHIBITS.findIndex((exhibit) => exhibit.id === 'challenge')
+  const challenge = panels[place]
+  if (challenge) void import('./student-challenge').then((panel) => panel.mountExposureNotificationChallenge(challenge, () => void activate(place)))
 }
 
 const main = document.getElementById('main')

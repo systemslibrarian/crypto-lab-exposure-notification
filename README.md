@@ -87,6 +87,31 @@ describes what any country's app actually did.
    estimation is built on — with no error raised anywhere, because there is nothing in the
    format that could raise one.
 
+The last tab is a Python **Challenge**. Students predict which matches are false.
+
+## Challenge: Which Matches Are False?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-exposure-notification/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight cases, each with a design, the place and time of two phones, an attacker with a receiver, a transmitter and a delay, and the first day of the report | a list of eight answers: `True` if phone B gets an exposure match although the phones never met, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then gives both phones fresh keys, puts every identifier on the air, runs the relay of exhibit 4 and lets phone B do its own matching.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It follows one identifier from phone A to phone B and asks who was there and when. |
+| The starter, which answers `False` for everything | none | In every game at least three matches are false. |
+| A program that forgets the time rule | none | In every game the time rule refuses at least one replay. |
+| The best guess without the facts | 1 in 182 | The answers are drawn first, and the 182 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Nothing in the game is about distance or signal strength. The time rule is a clock check.
+
+The rules of the game are in `src/challenge/which-matches-are-false.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `exposure-notification-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has no AES, so the kit uses HMAC in its place. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## When to Use It
 
 Use the lab to trace what each participant sees when a diagnosis key is published. Phones match past broadcasts locally and keep their encounter logs and match results. The simulated server receives the published keys. A real backend may also see upload authorization, timestamps or connection metadata, depending on the deployment. The radio exercise shows why receiving a valid identifier alone cannot establish physical proximity.
@@ -198,7 +223,7 @@ npm run dev
 Then:
 
 ```bash
-npm test             # 146 unit tests, including every spec KAT
+npm test             # 157 unit tests, including every spec KAT, and the Python kit's tests
 npm run mutate       # 12 mutations; a survivor fails the run
 npm run build        # typecheck (src and e2e) then the production build
 npm run test:a11y    # the axe WCAG 2.1 A/AA gate, against the built site
@@ -207,7 +232,7 @@ npm run test:claims  # 38 claims tests, including the negative claim
 
 ## Build & Verify
 
-**Tests: 146 unit (Vitest) + 40 browser (Playwright) = 186.** All run in CI, and every one of
+**Tests: 157 unit (Vitest) + 53 browser (Playwright) = 210.** All run in CI, and every one of
 them gates the deploy.
 
 Known-answer tests, in `src/crypto/primitives.test.ts`:
@@ -243,6 +268,13 @@ through AES-CBC instead of the counter-mode route `src/crypto/primitives.ts` use
 suite goes further and reimplements the whole schedule in `e2e/claims.spec.ts`, importing
 nothing from `src/`, then checks every identifier the page displays against it. A page that is
 consistently wrong fails.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 **The accessibility gate** (`npm run build && npm run test:a11y`) scans the production build
 with `@axe-core/playwright` for zero WCAG 2.1 A/AA violations, at 1280px and 380px, across

@@ -1,0 +1,536 @@
+{
+ "about": "Scenarios with answers worked out by hand. The page and the kit both have to reproduce them. Minutes are counted from the start of day 0, and day 1 starts at minute 1440.",
+ "cases": [
+  {
+   "why": "Exhibit 4 with all three designs. A live relay always works. A replay 150 minutes later is refused by Apple/Google and by the unlinkable design, but the low-cost design only asks for the same day. The last two cases have no attack that reaches B: nobody relays from the place of A, or nobody transmits at the place of B.",
+   "info": {
+    "cases": [
+     {
+      "case": "C1",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C2",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C3",
+      "design": "dp3t_unlinkable",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C4",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 750,
+       "until_minute": 870
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 150
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C5",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 750,
+       "until_minute": 870
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 150
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C6",
+      "design": "dp3t_unlinkable",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 750,
+       "until_minute": 870
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 150
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C7",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Cafe",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C8",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Office",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     }
+    ]
+   },
+   "false_match": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "why": "The edges of the time rules. 120 minutes are still allowed by Apple/Google. The unlinkable design refuses even 30 minutes. After midnight the low-cost design refuses a replay that is only 60 minutes late, and Apple/Google still accept it.",
+   "info": {
+    "cases": [
+     {
+      "case": "C1",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 720,
+       "until_minute": 840
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 120
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C2",
+      "design": "dp3t_unlinkable",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 630,
+       "until_minute": 750
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 30
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C3",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 1350,
+       "until_minute": 1440
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 1440,
+       "until_minute": 1530
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 60
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C4",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 1350,
+       "until_minute": 1440
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 1440,
+       "until_minute": 1530
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 60
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C5",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 1950,
+       "until_minute": 2040
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 2310,
+       "until_minute": 2400
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 360
+      },
+      "report_from_day": 1
+     },
+     {
+      "case": "C6",
+      "design": "dp3t_unlinkable",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 1950,
+       "until_minute": 2040
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 1980,
+       "until_minute": 2070
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 1
+     },
+     {
+      "case": "C7",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 960,
+       "until_minute": 1080
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 360
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C8",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 960,
+       "until_minute": 1080
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 360
+      },
+      "report_from_day": 0
+     }
+    ]
+   },
+   "false_match": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "why": "The report, the real meeting and the presence of B. A report from day 1 says nothing about day 0. A match after a real meeting is not false, with or without an attack. The same place at another time is no meeting. In the last two cases B is gone before the replay starts, or the antennas stand the wrong way round.",
+   "info": {
+    "cases": [
+     {
+      "case": "C1",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 1
+     },
+     {
+      "case": "C2",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 0
+      },
+      "report_from_day": 1
+     },
+     {
+      "case": "C3",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Platform 4",
+       "from_minute": 690,
+       "until_minute": 780
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Platform 4",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C4",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Platform 4",
+       "from_minute": 690,
+       "until_minute": 780
+      },
+      "attacker": {
+       "receiver": "Cafe",
+       "transmitter": "Office",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C5",
+      "design": "dp3t_low_cost",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Platform 4",
+       "from_minute": 720,
+       "until_minute": 840
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Platform 4",
+       "delay_minutes": 30
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C6",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Platform 4",
+       "from_minute": 720,
+       "until_minute": 840
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Platform 4",
+       "delay_minutes": 120
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C7",
+      "design": "apple_google",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 660
+      },
+      "attacker": {
+       "receiver": "Platform 4",
+       "transmitter": "Rooftop bar",
+       "delay_minutes": 60
+      },
+      "report_from_day": 0
+     },
+     {
+      "case": "C8",
+      "design": "dp3t_unlinkable",
+      "phone_a": {
+       "place": "Platform 4",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "phone_b": {
+       "place": "Rooftop bar",
+       "from_minute": 600,
+       "until_minute": 720
+      },
+      "attacker": {
+       "receiver": "Rooftop bar",
+       "transmitter": "Platform 4",
+       "delay_minutes": 0
+      },
+      "report_from_day": 0
+     }
+    ]
+   },
+   "false_match": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ ]
+}
