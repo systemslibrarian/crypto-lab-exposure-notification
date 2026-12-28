@@ -104,7 +104,7 @@ function daysOf(run: Run, items: { at: number }[]): number[] {
 function comparisonTable(runs: Run[]): HTMLElement {
   const table = el('table', {}, [
     el('caption', {
-      text: 'The same ten phones walking the same route, under each design. One published value each.',
+      text: 'The same ten phones walking the same route, under each design, after the same report.',
     }),
     el('thead', {}, [
       el('tr', {}, [

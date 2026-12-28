@@ -125,7 +125,7 @@ export async function render(host: HTMLElement): Promise<void> {
     details(
       'Why there is no error to show you',
       para(
-        'An authenticated mode — AES-GCM, ChaCha20-Poly1305 — would carry a 16-byte tag and the receiver would reject this frame outright. That tag would be 16 more bytes in an advertising payload that has 4 to spare, on a radio budget measured in milliwatt-hours, broadcast every few seconds for months. The trade was deliberate.',
+        'An authenticated mode — AES-GCM, ChaCha20-Poly1305 — would carry a 16-byte tag and the receiver would reject this frame outright. That tag would be 16 more bytes in an advertising payload that has 4 to spare, on a radio budget measured in milliwatt-hours, broadcast several times a second for months. The trade was deliberate.',
       ),
       list([
         'What it buys an attacker is not reading the metadata — that still needs AEMK, which needs the reported key. It is changing it, blind, in flight.',
