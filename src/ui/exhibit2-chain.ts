@@ -2,7 +2,7 @@
  * Exhibit 2 — one phone, several days (DP-3T low-cost).
  *
  * The mechanism SHOWN here is the hash chain, because it is the whole reason
- * exhibit 5's middle column behaves differently from its left one: one
+ * exhibit 5's second row behaves differently from its first one: one
  * published seed is every later day.
  */
 

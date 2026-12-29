@@ -335,7 +335,7 @@ export async function render(host: HTMLElement): Promise<void> {
       'The edge cases, and what each one does',
       list([
         'A key whose start interval is not a multiple of 144 is refused outright, naming the aligned interval it should have had.',
-        'An identifier heard on a different day than the reported key covers does not match, however right the bytes are.',
+        'An identifier heard outside its design’s time rule does not match, however right the bytes are.',
         'Two phones broadcasting in the same slot both get stored; matching is per identifier, not per slot.',
         'A published key with nothing heard gives "no exposure" rather than an error.',
         'A log entry that is not exactly 16 bytes is refused rather than compared as a prefix.',

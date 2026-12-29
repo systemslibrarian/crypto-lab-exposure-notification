@@ -385,7 +385,7 @@ export async function render(host: HTMLElement): Promise<void> {
         `An unaligned start interval is refused rather than rounded: ${tek.startInterval + 1} would be rejected, with ${alignToRollingPeriod(tek.startInterval + 1)} named as the nearest aligned one.`,
       ]),
       para(
-        'Keys are independent of one another. There is no chain: knowing today’s key tells you nothing about tomorrow’s. That single property is the difference between exhibit 5’s two left-hand columns.',
+        'Keys are independent of one another. There is no chain: knowing today’s key tells you nothing about tomorrow’s. That single property is the difference between the first two rows of exhibit 5’s table.',
       ),
     ),
   )
